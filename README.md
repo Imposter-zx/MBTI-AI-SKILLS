@@ -170,8 +170,8 @@ Every skill in **MBTI AI Skills V1.2** is packaged as a **portable, standalone A
 
 From the **Skills Library** (`/skills`) or any skill detail page (`/skills/:id`), you can export skills in three formats:
 
-1. **Individual `SKILL.md`** — Copy to clipboard or download `<id>.md` directly for immediate pasting into system prompts or project instructions.
-2. **Individual Skill ZIP** — Downloads `<id>.zip` containing:
+1. **Individual `SKILL.md`** — Copy to clipboard or download `<id>-SKILL.md` directly for immediate pasting into system prompts or project instructions.
+2. **Individual Skill ZIP** — Downloads `<id>-skill.zip` containing:
    - `<id>/SKILL.md` — Portable skill definition with YAML frontmatter
    - `<id>/README.md` — Skill overview, tags, and compatible experimental profiles
    - `<id>/examples/example-1.md` — Sample application scenario
@@ -186,7 +186,7 @@ From the **Skills Library** (`/skills`) or any skill detail page (`/skills/:id`)
 > [!NOTE]
 > MBTI Skill Packs are **experimental profile collections** designed as starting points for AI interaction patterns—they are **not** fixed psychological facts or scientific claims about human personality.
 
-Each Skill Pack (`<TYPE>-skill-pack.zip`, e.g., `INTP-skill-pack.zip`) includes:
+Each Skill Pack (`<type>-skill-pack.zip`, e.g., `intp-skill-pack.zip`) includes:
 - `README.md` — Pack overview, cognitive stance, included skills, and base prompt template
 - `pack.json` — Machine-readable pack metadata (`schema: "mbti-ai-skills-pack/v1"`, `experimental: true`, `type`, `skills`)
 - `skills/<id>/SKILL.md` — Individual portable `SKILL.md` files for every recommended skill in the pack
@@ -204,8 +204,8 @@ In the **Cognitive Profile Builder** (`/builder`), you can compose a custom prof
 Once configured, you can export your Cognitive Profile in four ways:
 1. **System Prompt** — Copy the dynamically generated prompt text for immediate LLM use.
 2. **JSON (`.json`)** — Export and re-import versioned profile configurations (`mbti-ai-skills/v1.1`).
-3. **Markdown (`SKILL.md`)** — Download or copy your profile as a standalone portable `SKILL.md` file.
-4. **Portable Skill ZIP** — Download `<profile-slug>.zip` containing `<slug>/SKILL.md`, `<slug>/profile.json` (re-importable in the Builder), and `<slug>/README.md`.
+3. **Markdown (`.md` / `SKILL.md`)** — Download `<profile-slug>.md` or copy your profile as a standalone portable `SKILL.md` file.
+4. **Portable Skill ZIP** — Download `<profile-slug>-skill.zip` containing `<profile-slug>/SKILL.md`, `<profile-slug>/profile.json` (re-importable in the Builder), and `<profile-slug>/README.md`.
 
 ---
 
@@ -262,7 +262,7 @@ Break complex problems into logical components, question underlying assumptions,
 Sample prompt and expected structured response.
 ```
 
-You can also author your own portable skills in the **Custom Skill Builder** (`/skills/new`) and export them as sanitized `SKILL.md` files or `.zip` packages.
+You can also author your own portable skills in the **Custom Skill Builder** (`/skills/custom`) and export them as sanitized `SKILL.md` files (`<slug>-SKILL.md`) or `.zip` packages (`<slug>-skill.zip`).
 
 ---
 
@@ -434,7 +434,7 @@ npm run dev
 Configured via `.github/workflows/deploy.yml`:
 - Automated build on push to `main`.
 - `VITE_BASE_PATH` support for custom GitHub Pages URLs.
-- SPA `dist/404.html` fallback ensuring deep-route refreshes (`/types/intp`, `/builder`, `/compare`, `/lab`) never return 404.
+- SPA `dist/404.html` fallback ensuring deep-route refreshes (`/types/intp`, `/skills`, `/skills/custom`, `/docs/compatibility`, `/builder`, `/compare`, `/lab`) never return 404.
 
 ---
 
@@ -447,10 +447,12 @@ Configured via `.github/workflows/deploy.yml`:
   - 8 communication postures (Concise, Balanced, Detailed, Technical, Simple, Socratic, Direct, Exploratory).
   - Multi-profile comparison (compare custom cognitive profiles side-by-side).
   - Versioned schema, corruption resilience, and automated verification suite.
-- [x] **v1.2 — Multi-Language & Performance**:
+- [x] **v1.2 — Universal Portable Skills Library, Multi-Language & Performance**:
+  - 12 portable `SKILL.md` modules (`portable-skills/`), Universal Skills Library (`/skills`), Skill Details (`/skills/:id`), and Custom Skill Builder (`/skills/custom`).
+  - Client-side ZIP & Markdown downloads (individual skills, `mbti-ai-skills-library.zip`, 16 MBTI Skill Packs, and Cognitive Profile portable packages).
+  - Compatibility Matrix (`/docs/compatibility`) and installation guides (`docs/compatibility.md`, `docs/installation.md`).
   - 8 languages: English, French, Arabic (RTL), Spanish, German, Chinese, Portuguese, Japanese.
-  - Code splitting via React lazy + Suspense (bundle from 1.3MB monolith → multiple small chunks).
-  - Proper 404 page, language auto-detection from browser, persisted language preference.
+  - Code splitting via React lazy + Suspense and expanded automated verification suite (18 test suites).
 - [ ] **v1.3 — Community Registry**: Dynamic GitHub API loader for community skills.
 - [ ] **v2.0 — CLI & Multi-Agent Export**: `npx mbti-ai-skills export --target langchain|crewai|claude`.
 

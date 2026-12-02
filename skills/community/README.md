@@ -62,3 +62,5 @@ To contribute a new Skill, create a JSON file inside `skills/community/` named `
 2. Create your skill file: `skills/community/<skill-id>.json`.
 3. Open a Pull Request with the title `[Skill]: Add <Skill Name>`.
 4. Our automated validation tests will verify your JSON schema.
+
+> **Portable `SKILL.md` Format (V1.2+)**: Looking to author or export standalone Markdown skills (`SKILL.md`) for external AI tools? See [`portable-skills/README.md`](../../portable-skills/README.md), [`docs/installation.md`](../../docs/installation.md), or use the in-app **Custom Skill Builder** at `/skills/custom`.
